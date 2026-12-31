@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz aniversário, meu amor</title>
+<meta name="claude:search" content="Um presente de aniversário interativo e fofinho para a namorada: abrir o presente, apagar as velas, estourar balões com mensagens e ler uma carta. Tons de rosa, corações e confete.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#ffe3ee,#ffc2d9);color:#6d1b45;font:1.1rem/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+main{min-height:100%;max-width:26rem;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1.5rem;text-align:center;animation:entra .6s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(30px) scale(.95)}}
+h1{font:400 2.3rem/1.35 Pacifico,cursive;margin:0}
+p{margin:0}
+button{font:700 1.1rem Nunito,sans-serif;border:0;border-radius:99px;padding:.85rem 1.8rem;background:#d6336c;color:#fff;cursor:pointer;box-shadow:0 6px 0 #9c1f4c}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #9c1f4c}
+button:focus-visible{outline:4px solid #6d1b45;outline-offset:4px}
+.solto{background:none;box-shadow:none;padding:0;font-size:7rem;line-height:1.2;animation:pula 1.4s ease-in-out infinite}
+@keyframes pula{50%{transform:translateY(-12px) rotate(3deg)}}
+.baloes{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.baloes button{background:none;box-shadow:none;padding:0;font-size:4rem;animation:pula 2s ease-in-out infinite}
+.baloes button:nth-child(even){animation-delay:.5s}
+.caixa{background:#fff;border-radius:28px;padding:1.3rem;box-shadow:0 10px 24px #9c1f4c33;min-height:6rem;width:100%}
+.cai{position:fixed;top:-2rem;pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.cai{display:none}}
+</style>
+</head>
+<body>
+<main></main>
+<script>
+const m=document.querySelector('main');
+function chuva(q){for(let i=0;i<q;i++){const s=document.createElement('span');s.className='cai';s.textContent=['💖','🌸','✨','🎉','🌹'][i%5];s.style.cssText=`left:${Math.random()*95}%;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()}s;font-size:${1+Math.random()}rem`;document.body.append(s);setTimeout(()=>s.remove(),6500)}}
+function tela(h){m.innerHTML=h;m.style.animation='none';void m.offsetWidth;m.style.animation=''}
+function liga(id,f){document.getElementById(id).onclick=f}
+function presente(){tela('<h1>Tem um presente pra você</h1><button class="solto" id="a" aria-label="Abrir presente">🎁</button><p>Toque no presente, meu amor.</p>');liga('a',()=>{chuva(40);bolo()})}
+function bolo(){tela('<h1>Feliz aniversário, meu amor!</h1><button class="solto" id="a" aria-label="Apagar as velas">🎂</button><p id="t">Faça um pedido e toque no bolo para apagar as velas.</p>');liga('a',()=>{const a=document.getElementById('a');a.onclick=null;a.textContent='🍰';document.getElementById('t').textContent='Que seu pedido se realize! 💫';chuva(50);const b=document.createElement('button');b.textContent='Continuar';b.onclick=baloes;m.append(b)})}
+const msgs=['Seu sorriso deixa meu dia melhor.','Amo o seu jeitinho.','Com você, até o simples fica especial.','Quero comemorar muitos aniversários com você.','Tenho muito orgulho de você.','Você é meu lugar favorito.'];
+function baloes(){tela('<h1>Estoure os balões</h1><div class="baloes">'+msgs.map(()=>'<button aria-label="Estourar balão">🎈</button>').join('')+'</div><p class="caixa" aria-live="polite">Cada balão guarda um recadinho.</p>');let n=0;m.querySelectorAll('.baloes button').forEach((b,i)=>b.onclick=()=>{b.onclick=null;b.textContent='💗';m.querySelector('.caixa').textContent=msgs[i];chuva(8);if(++n==msgs.length){const c=document.createElement('button');c.textContent='Ler minha carta 💌';c.onclick=carta;m.append(c)}})}
+function carta(){chuva(60);tela('<h1>Pra você</h1><div class="caixa"><p>Meu amor, hoje é o seu dia, e eu quero que você se sinta tão especial quanto é pra mim. Que este novo ano da sua vida venha cheio de saúde, alegria e sonhos realizados. Obrigado por dividir seus dias comigo. Eu te amo! ❤️</p></div><button id="a">Ver tudo de novo</button>');liga('a',presente)}
+presente();
+</script>
+</body>
+</html>
